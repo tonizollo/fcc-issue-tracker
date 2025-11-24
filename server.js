@@ -1,6 +1,10 @@
 'use strict';
 
 const express     = require('express');
+
+// Require mongoose for database operations
+const mongoose = require('mongoose');
+
 const bodyParser  = require('body-parser');
 const expect      = require('chai').expect;
 const cors        = require('cors');
@@ -16,6 +20,11 @@ app.use('/public', express.static(process.cwd() + '/public'));
 
 app.use(cors({origin: '*'})); //For FCC testing purposes only
 
+// MongoDB connection
+// Note: database schema and model is defined in /models/issue.js and required in api.js
+mongoose.connect(process.env.MONGODB_URI, {useNewUrlParser: true, useUnifiedTopology: true})
+  .then(() => console.log('MongoDB connected successfully'))
+  .catch(err => console.error('MongoDB connection error:', err));
 
 
 app.use(bodyParser.json());
